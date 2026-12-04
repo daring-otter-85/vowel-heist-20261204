@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Heist — the vowels were stolen. Put them back.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- START: title, the twist, how to play, and the two ways in. -->
+  <section id="screen-start" class="screen">
+    <div class="logo">🔐 VOWEL HEIST</div>
+    <p class="tagline">Someone stole every vowel in the vault.<br>Put them back — before the clock runs out.</p>
+
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <p><strong>The twist:</strong> every word shows its consonants — only the vowels are missing.
+      You never guess the whole word. You hunt the vowels.</p>
+      <ul>
+        <li><strong>TYPE</strong> a vowel (A E I O U) on your keyboard, or tap the vowel keys — it lands in the next empty slot.</li>
+        <li><strong>ENTER</strong> checks the word. Right vowels lock in green (+10 each). Wrong ones are wiped (−10 each) and your streak breaks.</li>
+        <li><strong>BACKSPACE</strong> takes back your last vowel.</li>
+        <li>Each word has <strong>15 seconds</strong>. Too slow and it slips away.</li>
+        <li>Finish a word for a bonus: <strong>50 + 5 per second left</strong>, multiplied by your streak (up to ×5).</li>
+        <li>One heist is <strong>10 words</strong>. Words get longer as the heat rises.</li>
+      </ul>
+      <p class="tip">💡 Tip: say the skeleton out loud — C_M P_T_R can only be so many words. Vowels rhyme, consonants decide.</p>
+    </div>
+
+    <div class="menu-buttons">
+      <button id="btn-daily" class="btn primary" type="button">🎯 <span id="daily-date">Daily Heist</span></button>
+      <button id="btn-random" class="btn" type="button">🎲 New Heist</button>
+    </div>
+    <p id="best-line" class="best-line"></p>
+    <p class="fine">Same 10 words for everyone, every day, in the Daily Heist. Beat your best, then beat your friends'.</p>
+  </section>
+
+  <!-- PLAY: the vault floor. -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-block"><span class="hud-label">SCORE</span><span id="score" class="hud-value">0</span></div>
+      <div class="hud-block"><span class="hud-label">STREAK</span><span id="streak" class="hud-value">Streak: 0</span></div>
+      <div class="hud-block"><span class="hud-label" id="mode-label">DAILY HEIST</span><span id="word-count" class="hud-value">Word 1 / 10</span></div>
+      <button id="btn-mute" class="btn small" type="button">🔊 Sound on</button>
+    </header>
+
+    <div class="progress"><div id="progress-fill"></div></div>
+    <p id="progress-dots" class="dots">○○○○○○○○○○</p>
+
+    <div class="timer"><div id="timer-fill"></div><span id="timer-text">15s</span></div>
+
+    <div id="tile-board" class="tile-board"></div>
+    <p id="feedback" class="feedback">Type the missing vowels.</p>
+
+    <div id="vowel-keys" class="vowel-keys"></div>
+    <div class="action-row">
+      <button id="btn-back" class="btn" type="button">⌫ Backspace</button>
+      <button id="btn-submit" class="btn primary" type="button">✔ Check word (Enter)</button>
+    </div>
+    <p class="fine">Keyboard: A E I O U to fill · Backspace to undo · Enter to check</p>
+  </section>
+
+  <!-- END: the report, the best score, and the reason to play again. -->
+  <section id="screen-end" class="screen hidden">
+    <div id="end-title" class="end-title">🎉 HEIST COMPLETE!</div>
+    <p class="end-score-label">FINAL SCORE</p>
+    <div id="end-score" class="end-score">0</div>
+    <p id="end-best" class="best-line"></p>
+    <div class="stats">
+      <div class="stat"><span class="stat-value" id="stat-solved">0 / 10</span><span class="stat-label">Words cracked</span></div>
+      <div class="stat"><span class="stat-value" id="stat-streak">x1</span><span class="stat-label">Best streak</span></div>
+      <div class="stat"><span class="stat-value" id="stat-accuracy">100%</span><span class="stat-label">Vowel accuracy</span></div>
+      <div class="stat"><span class="stat-value" id="stat-vowels">0 restored</span><span class="stat-label">Vowels restored</span></div>
+    </div>
+    <p id="share-text" class="share-text"></p>
+    <div class="menu-buttons">
+      <button id="btn-again" class="btn primary" type="button">🔁 Play again</button>
+      <button id="btn-daily-again" class="btn" type="button">🎯 Daily Heist</button>
+      <button id="btn-share" class="btn" type="button">📋 Copy result</button>
+      <button id="btn-menu" class="btn" type="button">🏠 Menu</button>
+    </div>
+  </section>
+
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
